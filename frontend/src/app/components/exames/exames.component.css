@@ -1,0 +1,10 @@
+.exame-card { border-left: 4px solid #2980b9; }
+.exame-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.exame-header h3 { font-size: 1rem; color: #2c3e50; }
+.exame-sub { font-size: .8rem; color: #95a5a6; margin-top: 4px; }
+.exames-lista { margin-bottom: 10px; font-size: .875rem; }
+.contexto-cli { font-size: .85rem; color: #7f8c8d; margin-bottom: 12px; }
+.resultado-box { background: #f0faf5; padding: 12px; border-radius: 8px; border-left: 3px solid #27ae60; font-size: .875rem; }
+.resultado-form { padding-top: 14px; border-top: 1px solid #ecf0f1; }
+.pendente  { background: #fff3cd; color: #856404; }
+.concluido { background: #d1e7dd; color: #0a3622; }

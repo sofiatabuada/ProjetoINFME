@@ -1,0 +1,106 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="fas fa-stethoscope"></i> Sintomas</h1>
+    <button class="btn btn-primary btn-sm" (click)="abrirModal()">
+      <i class="fas fa-plus"></i> Novo Sintoma
+    </button>
+  </div>
+
+  <a routerLink="/admin" class="btn btn-outline btn-sm" style="margin-bottom:16px">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+
+  <!-- Filtros -->
+  <div class="card" style="padding:14px 20px;margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+    <input class="form-control" placeholder="🔍 Pesquisar por nome ou categoria..."
+           [(ngModel)]="pesquisa" style="max-width:300px"/>
+    <select class="form-control" [(ngModel)]="filtroGravidade" style="max-width:200px">
+      <option value="">Todas as gravidades</option>
+      <option *ngFor="let g of gravidadeOpcoes" [value]="g.value">{{ g.label }}</option>
+    </select>
+    <span style="color:#7f8c8d;font-size:.85rem">{{ filtrados.length }} sintoma(s)</span>
+  </div>
+
+  <div class="loading" *ngIf="loading"><i class="fas fa-spinner fa-spin"></i> A carregar...</div>
+
+  <div class="card" *ngIf="!loading">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Gravidade</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of filtrados">
+            <td><strong>{{ s.nome }}</strong></td>
+            <td>
+              <span class="cat-badge">{{ s.categoria }}</span>
+            </td>
+            <td>
+              <span class="badge grav-badge" [ngClass]="classeGravidade(s.gravidade)">
+                {{ labelGravidade(s.gravidade) }}
+              </span>
+            </td>
+            <td style="color:#7f8c8d;font-size:.85rem">{{ s.descricao || '—' }}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" (click)="abrirModal(s)" style="margin-right:6px">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="eliminar(s)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" *ngIf="filtrados.length === 0">
+      <div class="icon"><i class="fas fa-stethoscope"></i></div>
+      <p>Nenhum sintoma encontrado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="mostrarModal" (click)="mostrarModal=false">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3>{{ editando ? 'Editar Sintoma' : 'Novo Sintoma' }}</h3>
+    <div *ngIf="erro" class="alert alert-error">{{ erro }}</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome *</label>
+        <input class="form-control" [(ngModel)]="form.nome" placeholder="Nome do sintoma"/>
+      </div>
+      <div class="form-group">
+        <label>Categoria *</label>
+        <input class="form-control" [(ngModel)]="form.categoria" placeholder="Cardiovascular, Neurológico..."/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Gravidade *</label>
+        <select class="form-control" [(ngModel)]="form.gravidade">
+          <option value="">Selecionar...</option>
+          <option *ngFor="let g of gravidadeOpcoes" [value]="g.value">{{ g.label }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <input class="form-control" [(ngModel)]="form.descricao" placeholder="Breve descrição clínica"/>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="mostrarModal=false">Cancelar</button>
+      <button class="btn btn-primary" (click)="guardar()" [disabled]="gravando">
+        {{ gravando ? 'A guardar...' : (editando ? 'Guardar' : 'Criar') }}
+      </button>
+    </div>
+  </div>
+</div>

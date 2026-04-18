@@ -1,0 +1,85 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="fas fa-list-ol"></i> Lista de Espera</h1>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="atualiza-info"><i class="fas fa-sync-alt"></i> Atualiza a cada 15s</span>
+      <button class="btn btn-outline btn-sm" (click)="carregar()">
+        <i class="fas fa-sync"></i> Atualizar
+      </button>
+    </div>
+  </div>
+
+  <!-- Legenda -->
+  <div class="legenda">
+    <span class="badge triage-vermelho">🔴 Emergente — Bloco 1</span>
+    <span class="badge triage-laranja">🟠 Muito Urgente — Bloco 2</span>
+    <span class="badge triage-amarelo">🟡 Urgente — Bloco 3</span>
+    <span class="badge triage-verde">🟢 Pouco Urgente — Bloco 4</span>
+    <span class="badge triage-azul">🔵 Não Urgente — Bloco 5</span>
+    <span class="total-badge">Total em espera: <strong>{{ lista.length }}</strong></span>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i> A carregar lista de espera...
+  </div>
+
+  <div *ngIf="!loading">
+    <ng-container *ngFor="let cor of coresOrdem">
+      <div class="secao-cor" *ngIf="porCor(cor).length > 0">
+        <div class="secao-header triage-{{ cor }}">
+          <span>{{ corIcon[cor] }} {{ corLabel[cor] }} — Bloco {{ blocoMap[cor] }}</span>
+          <span>{{ porCor(cor).length }} paciente(s)</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Pos.</th>
+                <th>Doente</th>
+                <th>Sinais Vitais</th>
+                <th>Sintomas</th>
+                <th>Enfermeiro</th>
+                <th>Entrada</th>
+                <th>Espera</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of porCor(cor); let i = index"
+                  [class.linha-urgente]="a.prioridade === 1">
+                <td><strong>{{ i + 1 }}</strong></td>
+                <td>
+                  <strong>{{ a.doente?.nome }}</strong>
+                  <br><small>{{ a.doente?.idade }}a · {{ a.doente?.sexo }}
+                  <span *ngIf="a.doente?.nProcesso"> · {{ a.doente?.nProcesso }}</span></small>
+                </td>
+                <td class="sinais">
+                  <span *ngIf="a.sinaisVitais?.temperatura">🌡️ {{ a.sinaisVitais.temperatura }}°C </span>
+                  <span *ngIf="a.sinaisVitais?.frequenciaCardiaca">❤️ {{ a.sinaisVitais.frequenciaCardiaca }} bpm </span>
+                  <span *ngIf="a.sinaisVitais?.pressaoSistolica">🩸 {{ a.sinaisVitais.pressaoSistolica }}/{{ a.sinaisVitais.pressaoDiastolica }}</span>
+                  <span *ngIf="!a.sinaisVitais?.temperatura && !a.sinaisVitais?.frequenciaCardiaca" style="color:#ccc">—</span>
+                </td>
+                <td class="sintomas-cell">
+                  <span *ngFor="let s of a.sintomas?.slice(0,3)" class="sintoma-chip">{{ s.nome }}</span>
+                  <span *ngIf="a.sintomas?.length > 3" class="mais">+{{ a.sintomas.length - 3 }}</span>
+                </td>
+                <td>{{ a.enfermeiro?.nome }}</td>
+                <td>{{ a.createdAt | date:'HH:mm' }}</td>
+                <td>
+                  <span [class.espera-longa]="minutosEspera(a) > 30">
+                    {{ minutosEspera(a) }} min
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="empty-state" *ngIf="lista.length === 0">
+      <div class="icon"><i class="fas fa-check-circle" style="color:#27ae60"></i></div>
+      <p>Lista de espera vazia. Nenhum paciente aguarda atendimento.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,130 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="fas fa-stethoscope"></i> Nova Triagem</h1>
+  </div>
+
+  <!-- Resultado -->
+  <div *ngIf="resultado" class="resultado-card triage-{{ resultado.corTriagem }}">
+    <div class="resultado-icon">{{ corIcon[resultado.corTriagem] }}</div>
+    <div class="resultado-titulo">{{ corLabel[resultado.corTriagem] }}</div>
+    <div class="resultado-bloco">→ Bloco {{ blocoMap[resultado.corTriagem] }}</div>
+    <div class="resultado-explicacao">{{ resultado.explicacaoTriagem }}</div>
+    <div class="resultado-acoes">
+      <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" (click)="resetar()">
+        <i class="fas fa-plus"></i> Nova Triagem
+      </button>
+      <button class="btn" style="background:rgba(255,255,255,.2);color:#fff" routerLink="/lista-espera">
+        <i class="fas fa-list-ol"></i> Ver Lista de Espera
+      </button>
+    </div>
+  </div>
+
+  <!-- Formulário -->
+  <div *ngIf="!resultado">
+    <div *ngIf="erroForm" class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i> {{ erroForm }}
+    </div>
+
+    <!-- Passo 1: Doente -->
+    <div class="card">
+      <h3><span class="passo">1</span> Identificação do Doente</h3>
+      <div class="modo-tabs">
+        <button [class.active]="modoDoente==='existente'" (click)="modoDoente='existente'">Doente existente</button>
+        <button [class.active]="modoDoente==='novo'"      (click)="modoDoente='novo'">Novo doente</button>
+      </div>
+
+      <div *ngIf="modoDoente==='existente'" class="form-group" style="margin-top:14px">
+        <label>Selecionar doente</label>
+        <select class="form-control" [(ngModel)]="doenteId">
+          <option value="">Escolher...</option>
+          <option *ngFor="let d of doentes" [value]="d._id">
+            {{ d.nome }} — {{ d.idade }}a · {{ d.sexo }}{{ d.nProcesso ? ' · ' + d.nProcesso : '' }}
+          </option>
+        </select>
+      </div>
+
+      <div *ngIf="modoDoente==='novo'" style="margin-top:14px">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome *</label>
+            <input class="form-control" [(ngModel)]="novoDoente.nome" placeholder="Nome completo"/>
+          </div>
+            <div class="form-group">
+                <label>Nº Processo <small style="color:#95a5a6">(gerado automaticamente)</small></label>
+                <input class="form-control" [(ngModel)]="novoDoente.nProcesso"
+                       placeholder="Deixa vazio para gerar automaticamente" style="background:#f8f9fa"/>
+            </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Idade *</label>
+            <input class="form-control" type="number" [(ngModel)]="novoDoente.idade" placeholder="45"/>
+          </div>
+          <div class="form-group">
+            <label>Sexo *</label>
+            <select class="form-control" [(ngModel)]="novoDoente.sexo">
+              <option value="">Selecionar...</option>
+              <option value="M">Masculino</option>
+              <option value="F">Feminino</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passo 2: Sinais vitais -->
+    <div class="card">
+      <h3><span class="passo">2</span> Sinais Vitais</h3>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>🌡️ Temperatura (°C)</label>
+          <input class="form-control" type="number" step="0.1" [(ngModel)]="sinaisVitais.temperatura" placeholder="37.0"/>
+        </div>
+        <div class="form-group">
+          <label>❤️ Freq. Cardíaca (bpm)</label>
+          <input class="form-control" type="number" [(ngModel)]="sinaisVitais.frequenciaCardiaca" placeholder="80"/>
+        </div>
+        <div class="form-group">
+          <label>🩸 PA Sistólica (mmHg)</label>
+          <input class="form-control" type="number" [(ngModel)]="sinaisVitais.pressaoSistolica" placeholder="120"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>🩸 PA Diastólica (mmHg)</label>
+          <input class="form-control" type="number" [(ngModel)]="sinaisVitais.pressaoDiastolica" placeholder="80"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passo 3: Sintomas -->
+    <div class="card">
+      <h3><span class="passo">3</span> Sintomas Presentes</h3>
+      <div class="sintomas-grid">
+        <label *ngFor="let s of sintomas" class="sintoma-item" [class.selecionado]="isSelecionado(s._id)">
+          <input type="checkbox" (change)="toggleSintoma(s._id, $event)" [checked]="isSelecionado(s._id)" style="display:none"/>
+          <span class="grav-dot" [ngClass]="classeGravidade(s.gravidade)"></span>
+          <span class="sintoma-nome">{{ s.nome }}</span>
+          <small class="sintoma-cat">{{ s.categoria }}</small>
+        </label>
+      </div>
+    </div>
+
+    <!-- Passo 4: Notas -->
+    <div class="card">
+      <h3><span class="passo">4</span> Observações</h3>
+      <div class="form-group">
+        <textarea class="form-control" [(ngModel)]="notasTriagem" placeholder="Notas adicionais da triagem..." rows="3"></textarea>
+      </div>
+    </div>
+
+    <div class="acoes-form">
+      <button class="btn btn-outline" routerLink="/dashboard">Cancelar</button>
+      <button class="btn btn-primary" (click)="submeter()" [disabled]="submitting">
+        <i class="fas fa-traffic-light"></i>
+        {{ submitting ? 'A processar triagem...' : 'Realizar Triagem' }}
+      </button>
+    </div>
+  </div>
+</div>

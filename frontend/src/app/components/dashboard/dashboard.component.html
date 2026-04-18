@@ -1,0 +1,90 @@
+<div class="page-container">
+  <div class="header">
+    <h1>Bem-vindo, {{ nomeUtilizador }}</h1>
+    <span class="role-badge">{{ roleLabel }}</span>
+  </div>
+
+  <!-- Estatísticas rápidas -->
+  <div class="stats-row">
+    <div class="stat-card vermelho">
+      <i class="fas fa-exclamation-circle"></i>
+      <div class="stat-value">{{ contar('vermelho') }}</div>
+      <div class="stat-label">Emergentes</div>
+    </div>
+    <div class="stat-card laranja">
+      <i class="fas fa-exclamation-triangle"></i>
+      <div class="stat-value">{{ contar('laranja') }}</div>
+      <div class="stat-label">Muito Urgentes</div>
+    </div>
+    <div class="stat-card amarelo">
+      <i class="fas fa-clock"></i>
+      <div class="stat-value">{{ contar('amarelo') }}</div>
+      <div class="stat-label">Urgentes</div>
+    </div>
+    <div class="stat-card verde">
+      <i class="fas fa-check-circle"></i>
+      <div class="stat-value">{{ contar('verde') }}</div>
+      <div class="stat-label">Pouco Urgentes</div>
+    </div>
+    <div class="stat-card azul">
+      <i class="fas fa-info-circle"></i>
+      <div class="stat-value">{{ contar('azul') }}</div>
+      <div class="stat-label">Não Urgentes</div>
+    </div>
+    <div class="stat-card espera">
+      <i class="fas fa-hourglass-half"></i>
+      <div class="stat-value">{{ emEspera }}</div>
+      <div class="stat-label">Em Espera</div>
+    </div>
+  </div>
+
+  <!-- Acesso rápido -->
+  <div class="link-container">
+    <app-button-card icon="fas fa-list-ol"    label="Lista de Espera" route="/lista-espera"></app-button-card>
+    <app-button-card icon="fas fa-stethoscope" label="Nova Triagem"   route="/triagem"      *ngIf="role === 'admin' || role === 'enfermeiro_triagem'"></app-button-card>
+    <app-button-card icon="fas fa-hospital"   label="Meu Bloco"       route="/bloco"        *ngIf="role === 'admin' || role === 'medico_bloco' || role === 'enfermeiro_bloco'"></app-button-card>
+    <app-button-card icon="fas fa-flask"      label="Exames"          route="/exames"       *ngIf="role === 'admin' || role === 'medico_exames'"></app-button-card>
+    <app-button-card icon="fas fa-cog"        label="Administração"   route="/admin"        *ngIf="role === 'admin'"></app-button-card>
+  </div>
+
+  <!-- Avaliações recentes -->
+  <div class="card" style="margin-top: 30px;">
+    <div class="card-header-row">
+      <h3><i class="fas fa-clipboard-list"></i> Avaliações Recentes</h3>
+      <a routerLink="/lista-espera" class="btn btn-outline btn-sm">Ver lista de espera</a>
+    </div>
+
+    <div class="loading" *ngIf="loading"><i class="fas fa-spinner fa-spin"></i> A carregar...</div>
+
+    <div class="table-wrapper" *ngIf="!loading && recentes.length">
+      <table>
+        <thead>
+          <tr>
+            <th>Doente</th>
+            <th>Triagem</th>
+            <th>Estado</th>
+            <th>Bloco</th>
+            <th>Data/Hora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of recentes">
+            <td>
+              <strong>{{ a.doente?.nome }}</strong>
+              <br><small>{{ a.doente?.idade }}a · {{ a.doente?.sexo }}</small>
+            </td>
+            <td><span class="badge triage-{{ a.corTriagem }}">{{ corLabel[a.corTriagem] }}</span></td>
+            <td><span class="badge estado-{{ a.estado }}">{{ estadoLabel[a.estado] }}</span></td>
+            <td>{{ a.bloco ? 'Bloco ' + a.bloco.numero : '—' }}</td>
+            <td class="data-cell">{{ a.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && !recentes.length">
+      <div class="icon"><i class="fas fa-clipboard"></i></div>
+      <p>Sem avaliações registadas.</p>
+    </div>
+  </div>
+</div>

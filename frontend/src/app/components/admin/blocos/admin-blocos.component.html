@@ -1,0 +1,47 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="fas fa-hospital"></i> Blocos</h1>
+  </div>
+
+  <a routerLink="/admin" class="btn btn-outline btn-sm" style="margin-bottom:20px">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+
+  <p style="color:#7f8c8d;font-size:.875rem;margin-bottom:16px">
+    Atribui médicos e enfermeiros a cada bloco de triagem.
+  </p>
+
+  <div class="loading" *ngIf="loading"><i class="fas fa-spinner fa-spin"></i> A carregar...</div>
+
+  <div class="card" *ngIf="!loading">
+    <div *ngFor="let b of blocos" class="bloco-row">
+      <div class="bloco-cor triage-{{ b.cor }}">
+        <i class="fas fa-hospital-alt"></i>
+        <span>Bloco {{ b.numero }}</span>
+        <small>{{ b.cor | titlecase }}</small>
+      </div>
+
+      <div class="bloco-staff">
+        <div class="form-group" style="margin-bottom:0;flex:1">
+          <label>Médico de Bloco</label>
+          <select class="form-control" [(ngModel)]="edicoes[b._id].medicoId">
+            <option value="">— Nenhum —</option>
+            <option *ngFor="let u of medicos" [value]="u._id">{{ u.nome }}</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;flex:1">
+          <label>Enfermeiro de Bloco</label>
+          <select class="form-control" [(ngModel)]="edicoes[b._id].enfermeiroId">
+            <option value="">— Nenhum —</option>
+            <option *ngFor="let u of enfermeiros" [value]="u._id">{{ u.nome }}</option>
+          </select>
+        </div>
+        <button class="btn btn-sm" [class.btn-success]="guardado[b._id]" [class.btn-primary]="!guardado[b._id]"
+                (click)="guardar(b)">
+          <i class="fas" [class.fa-check]="guardado[b._id]" [class.fa-save]="!guardado[b._id]"></i>
+          {{ guardado[b._id] ? 'Guardado!' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

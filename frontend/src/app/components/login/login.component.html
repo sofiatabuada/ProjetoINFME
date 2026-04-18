@@ -1,0 +1,104 @@
+<div class="login-page">
+    <div class="login-container">
+        <div class="login-logo">
+            <i class="fas fa-ambulance"></i>
+        </div>
+        <h2>Triagem Clínica</h2>
+        <p class="subtitle">Sistema de Apoio à Decisão — ISEP INFME</p>
+
+        <form (ngSubmit)="login()" novalidate>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                        id="email"
+                        type="email"
+                        class="form-control"
+                        [(ngModel)]="email"
+                        name="email"
+                        placeholder="utilizador&#64;triagem.pt"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                        id="password"
+                        type="password"
+                        class="form-control"
+                        [(ngModel)]="password"
+                        name="password"
+                        placeholder="••••••••"
+                        required
+                        (keyup.enter)="login()">
+            </div>
+
+            <div *ngIf="erroLogin" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i> Credenciais inválidas. Tenta novamente.
+            </div>
+
+            <button type="submit" class="btn-login" [disabled]="!email || !password || loading">
+                <i class="fas fa-sign-in-alt"></i>
+                {{ loading ? 'A entrar...' : 'Entrar' }}
+            </button>
+        </form>
+
+        <!-- Acesso rápido -->
+        <div class="acesso-rapido">
+            <p class="acesso-titulo">Acesso Rápido para Testes</p>
+
+            <div class="grupo-botoes">
+                <p class="grupo-label"><i class="fas fa-user-shield"></i> Administração</p>
+                <button class="btn-rapido admin" (click)="preencherLogin('admin&#64;triagem.pt', 'Admin1234!')">
+                    Administrador
+                </button>
+            </div>
+
+            <div class="grupo-botoes">
+                <p class="grupo-label"><i class="fas fa-stethoscope"></i> Triagem</p>
+                <button class="btn-rapido enfermeiro" (click)="preencherLogin('triagem&#64;triagem.pt', 'Nurse1234!')">
+                    Enf. Triagem
+                </button>
+            </div>
+
+            <div class="grupo-botoes">
+                <p class="grupo-label"><i class="fas fa-hospital"></i> Médicos de Bloco</p>
+                <div class="botoes-row">
+                    <button class="btn-rapido vermelho" (click)="preencherLogin('doc1&#64;triagem.pt', 'Doc1234!')">
+                        Bloco 1 🔴
+                    </button>
+                    <button class="btn-rapido laranja" (click)="preencherLogin('doc2&#64;triagem.pt', 'Doc1234!')">
+                        Bloco 2 🟠
+                    </button>
+                    <button class="btn-rapido amarelo" (click)="preencherLogin('doc3&#64;triagem.pt', 'Doc1234!')">
+                        Bloco 3 🟡
+                    </button>
+                    <button class="btn-rapido verde" (click)="preencherLogin('doc4&#64;triagem.pt', 'Doc1234!')">
+                        Bloco 4 🟢
+                    </button>
+                    <button class="btn-rapido azul" (click)="preencherLogin('doc5&#64;triagem.pt', 'Doc1234!')">
+                        Bloco 5 🔵
+                    </button>
+                </div>
+            </div>
+
+            <div class="grupo-botoes">
+                <p class="grupo-label"><i class="fas fa-user-nurse"></i> Enfermeiros de Bloco</p>
+                <div class="botoes-row">
+                    <button class="btn-rapido vermelho" (click)="preencherLogin('enf1&#64;triagem.pt', 'Enf1234!')">
+                        Bloco 1 🔴
+                    </button>
+                    <button class="btn-rapido laranja" (click)="preencherLogin('enf2&#64;triagem.pt', 'Enf1234!')">
+                        Bloco 2 🟠
+                    </button>
+                </div>
+            </div>
+
+            <div class="grupo-botoes">
+                <p class="grupo-label"><i class="fas fa-flask"></i> Exames</p>
+                <button class="btn-rapido exames" (click)="preencherLogin('exames&#64;triagem.pt', 'Exam1234!')">
+                    Méd. Exames
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

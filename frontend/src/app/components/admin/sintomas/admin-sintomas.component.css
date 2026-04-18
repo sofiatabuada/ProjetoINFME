@@ -1,0 +1,14 @@
+.cat-badge {
+  background: #eef2ff;
+  color: #3b4cca;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: .75rem;
+}
+
+.grav-badge { font-size: .75rem; }
+.grav-5 { background: #e74c3c; color: #fff; }
+.grav-4 { background: #e67e22; color: #fff; }
+.grav-3 { background: #f1c40f; color: #333; }
+.grav-2 { background: #27ae60; color: #fff; }
+.grav-1 { background: #2980b9; color: #fff; }

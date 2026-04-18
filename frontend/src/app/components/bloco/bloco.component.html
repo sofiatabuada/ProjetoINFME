@@ -1,0 +1,236 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1><i class="fas fa-hospital"></i> Meu Bloco</h1>
+        <button class="btn btn-outline btn-sm" (click)="carregar()"><i class="fas fa-sync"></i> Atualizar</button>
+    </div>
+
+    <div class="loading" *ngIf="loading"><i class="fas fa-spinner fa-spin"></i> A carregar...</div>
+
+    <div *ngIf="!loading">
+        <!-- Lista de pacientes -->
+        <div *ngIf="!selecionada">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-users"></i> Pacientes no Bloco</h3>
+                <div class="empty-state" *ngIf="avaliacoes.length === 0">
+                    <div class="icon"><i class="fas fa-check-circle" style="color:#27ae60"></i></div>
+                    <p>Sem pacientes atribuídos ao teu bloco.</p>
+                </div>
+                <div class="table-wrapper" *ngIf="avaliacoes.length">
+                    <table>
+                        <thead>
+                        <tr><th>Prioridade</th><th>Doente</th><th>Triagem</th><th>Estado</th><th>Hora</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let a of avaliacoes">
+                            <td><strong>{{ a.prioridade }}</strong></td>
+                            <td>
+                                <strong>{{ a.doente?.nome }}</strong>
+                                <br><small>{{ a.doente?.idade }}a · {{ a.doente?.sexo }}</small>
+                            </td>
+                            <td><span class="badge triage-{{ a.corTriagem }}">{{ corLabel[a.corTriagem] }}</span></td>
+                            <td><span class="badge estado-{{ a.estado }}">{{ estadoLabel[a.estado] }}</span></td>
+                            <td>{{ a.createdAt | date:'HH:mm' }}</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" (click)="selecionarDoente(a)">
+                                    <i class="fas fa-folder-open"></i> Ver Ficha
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha do paciente -->
+        <div *ngIf="selecionada">
+
+            <button class="btn btn-outline btn-sm" style="margin-bottom:16px" (click)="selecionada=null">
+                <i class="fas fa-arrow-left"></i> Voltar à lista
+            </button>
+
+            <!-- Info triagem -->
+            <div class="card">
+                <div class="ficha-header">
+                    <div>
+                        <h2>{{ selecionada.doente?.nome }}</h2>
+                        <p class="ficha-sub">{{ selecionada.doente?.idade }} anos · {{ selecionada.doente?.sexo }}
+                            <span *ngIf="selecionada.doente?.nProcesso"> · {{ selecionada.doente?.nProcesso }}</span>
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <span class="badge triage-{{ selecionada.corTriagem }}" style="font-size:.9rem;padding:6px 16px">
+                            {{ corLabel[selecionada.corTriagem] }}
+                        </span>
+                        <button class="btn btn-outline btn-sm" (click)="exportarXML(selecionada._id)">
+                            <i class="fas fa-file-code"></i> XML
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ficha-grid">
+                    <div>
+                        <strong>Sinais Vitais</strong>
+                        <p *ngIf="selecionada.sinaisVitais?.temperatura">🌡️ {{ selecionada.sinaisVitais.temperatura }}°C</p>
+                        <p *ngIf="selecionada.sinaisVitais?.frequenciaCardiaca">❤️ {{ selecionada.sinaisVitais.frequenciaCardiaca }} bpm</p>
+                        <p *ngIf="selecionada.sinaisVitais?.pressaoSistolica">🩸 {{ selecionada.sinaisVitais.pressaoSistolica }}/{{ selecionada.sinaisVitais.pressaoDiastolica }} mmHg</p>
+                        <p *ngIf="!selecionada.sinaisVitais?.temperatura && !selecionada.sinaisVitais?.frequenciaCardiaca" style="color:#ccc">—</p>
+                    </div>
+                    <div>
+                        <strong>Sintomas</strong>
+                        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+                            <span *ngFor="let s of selecionada.sintomas" class="badge" style="background:#eef;color:#334;font-size:.72rem">{{ s.nome }}</span>
+                            <span *ngIf="!selecionada.sintomas?.length" style="color:#ccc">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p *ngIf="selecionada.notasTriagem" style="margin-top:12px;font-size:.85rem;color:#7f8c8d">
+                    <strong>Notas triagem:</strong> {{ selecionada.notasTriagem }}
+                </p>
+                <p style="font-size:.8rem;color:#bbb;margin-top:6px">{{ selecionada.explicacaoTriagem }}</p>
+            </div>
+
+            <!-- Exames -->
+            <div class="card">
+                <div class="card-header-row">
+                    <h3 class="card-title"><i class="fas fa-flask"></i> Exames</h3>
+                    <button class="btn btn-outline btn-sm" (click)="abrirModalExame()" *ngIf="!diagnostico">
+                        <i class="fas fa-plus"></i> Pedir Exames
+                    </button>
+                </div>
+                <p *ngIf="exames.length === 0" style="color:#95a5a6;font-size:.875rem">Nenhum exame pedido.</p>
+                <div *ngFor="let ex of exames" class="exame-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <strong>{{ ex.examesSolicitados.join(', ') }}</strong>
+                        <span class="badge" [class.estado-em_espera]="ex.estado==='pendente'" [class.estado-no_bloco]="ex.estado==='concluido'">
+                            {{ ex.estado === 'pendente' ? 'Pendente' : ex.estado === 'em_curso' ? 'Em Curso' : 'Concluído' }}
+                        </span>
+                    </div>
+                    <div *ngIf="ex.resultado" class="resultado-exame">
+                        <strong>Resultado:</strong> {{ ex.resultado }}
+                        <p *ngIf="ex.notasResultado" style="color:#7f8c8d;margin-top:4px">{{ ex.notasResultado }}</p>
+                        <div *ngIf="ex.relatorioPDF" style="margin-top:8px">
+                            <a [href]="ex.relatorioPDF" download="relatorio_exame.pdf" class="btn btn-outline btn-sm">
+                                <i class="fas fa-file-pdf" style="color:#e74c3c"></i> Descarregar Relatório PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnóstico -->
+            <div class="card">
+                <div class="card-header-row">
+                    <h3 class="card-title"><i class="fas fa-clipboard-check"></i> Diagnóstico Final</h3>
+                </div>
+                <div *ngIf="diagnostico" class="alert alert-success">
+                    <strong>{{ diagnostico.diagnosticoClinico }}</strong>
+                    <p style="margin-top:4px">Destino: <strong>{{ destinoLabel[diagnostico.tipoDestino] }}</strong></p>
+                    <p *ngIf="diagnostico.prescricao">Receita: {{ diagnostico.prescricao }}</p>
+                    <p *ngIf="diagnostico.medicacaoIV">Medicação IV: {{ diagnostico.medicacaoIV }}</p>
+                    <p *ngIf="diagnostico.servicoInternamento">Internamento: {{ diagnostico.servicoInternamento }}</p>
+                    <p *ngIf="diagnostico.observacoes">Obs: {{ diagnostico.observacoes }}</p>
+                </div>
+                <button class="btn btn-primary" (click)="mostrarModalDiag=true" *ngIf="!diagnostico">
+                    <i class="fas fa-plus"></i> Criar Diagnóstico
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pedir exames -->
+<div class="modal-overlay" *ngIf="mostrarModalExame" (click)="mostrarModalExame=false">
+    <div class="modal" style="max-width:640px" (click)="$event.stopPropagation()">
+        <h3><i class="fas fa-flask"></i> Pedir Exames</h3>
+        <div *ngIf="erroExame" class="alert alert-error">{{ erroExame }}</div>
+
+        <div *ngIf="examesSelecionados.length > 0" class="exames-selecionados">
+            <strong style="font-size:.85rem">Selecionados ({{ examesSelecionados.length }}):</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+                <span *ngFor="let e of examesSelecionados" class="exame-tag">
+                    {{ e }}
+                    <i class="fas fa-times" (click)="removerExame(e)" style="cursor:pointer;margin-left:4px"></i>
+                </span>
+            </div>
+        </div>
+
+        <div *ngFor="let cat of catalogoExames" class="catalogo-categoria">
+            <p class="cat-label">{{ cat.categoria }}</p>
+            <div class="catalogo-grid">
+                <label *ngFor="let ex of cat.exames" class="exame-check" [class.checked]="isExameSelecionado(ex)">
+                    <input type="checkbox" [checked]="isExameSelecionado(ex)" (change)="toggleExame(ex, $event)" style="display:none"/>
+                    {{ ex }}
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top:12px">
+            <label>Outro exame (personalizado)</label>
+            <div style="display:flex;gap:8px">
+                <input class="form-control" [(ngModel)]="examePersonalizado"
+                       placeholder="Escreve o nome do exame..."
+                       (keyup.enter)="adicionarPersonalizado()"/>
+                <button class="btn btn-outline btn-sm" (click)="adicionarPersonalizado()" style="white-space:nowrap">
+                    <i class="fas fa-plus"></i> Adicionar
+                </button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Contexto clínico</label>
+            <textarea class="form-control" [(ngModel)]="formExame.contextoClinico"
+                      rows="2" placeholder="Informação relevante para o médico de exames..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-outline" (click)="mostrarModalExame=false">Cancelar</button>
+            <button class="btn btn-primary" (click)="pedirExames()" [disabled]="gravandoExame || examesSelecionados.length === 0">
+                {{ gravandoExame ? 'A enviar...' : 'Pedir Exames (' + examesSelecionados.length + ')' }}
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal diagnóstico -->
+<div class="modal-overlay" *ngIf="mostrarModalDiag" (click)="mostrarModalDiag=false">
+    <div class="modal" style="max-width:620px" (click)="$event.stopPropagation()">
+        <h3><i class="fas fa-clipboard-check"></i> Formulário de Diagnóstico</h3>
+        <div *ngIf="erroDiag" class="alert alert-error">{{ erroDiag }}</div>
+
+        <div class="form-group">
+            <label>Diagnóstico clínico *</label>
+            <input class="form-control" [(ngModel)]="formDiag.diagnosticoClinico" placeholder="Ex: Pneumonia bilateral, IAM..."/>
+        </div>
+        <div class="form-group">
+            <label>Decisão / Destino *</label>
+            <select class="form-control" [(ngModel)]="formDiag.tipoDestino">
+                <option value="">Selecionar...</option>
+                <option value="alta">Alta para casa</option>
+                <option value="internamento">Internamento</option>
+                <option value="transferencia">Transferência</option>
+                <option value="aguarda_exames">Aguarda Exames</option>
+            </select>
+        </div>
+        <div class="form-row" *ngIf="formDiag.tipoDestino === 'alta'">
+            <div class="form-group"><label>Notas de alta</label><textarea class="form-control" [(ngModel)]="formDiag.notasAlta" rows="2"></textarea></div>
+            <div class="form-group"><label>Receita / Medicação</label><textarea class="form-control" [(ngModel)]="formDiag.prescricao" rows="2"></textarea></div>
+        </div>
+        <div class="form-row" *ngIf="formDiag.tipoDestino === 'internamento'">
+            <div class="form-group"><label>Serviço de internamento</label><input class="form-control" [(ngModel)]="formDiag.servicoInternamento" placeholder="Ex: Cardiologia"/></div>
+            <div class="form-group"><label>Motivo</label><textarea class="form-control" [(ngModel)]="formDiag.motivoInternamento" rows="2"></textarea></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Medicação IV / Tratamentos</label><textarea class="form-control" [(ngModel)]="formDiag.medicacaoIV" rows="2" placeholder="Ex: Soro 500ml, Paracetamol 1g IV"></textarea></div>
+            <div class="form-group"><label>Observações</label><textarea class="form-control" [(ngModel)]="formDiag.observacoes" rows="2"></textarea></div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-outline" (click)="mostrarModalDiag=false">Cancelar</button>
+            <button class="btn btn-primary" (click)="guardarDiagnostico()" [disabled]="gravandoDiag">
+                {{ gravandoDiag ? 'A guardar...' : 'Guardar Diagnóstico' }}
+            </button>
+        </div>
+    </div>
+</div>

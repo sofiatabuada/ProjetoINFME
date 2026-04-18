@@ -1,0 +1,80 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.header h1 { font-size: 1.6rem; color: #2c3e50; }
+
+.role-badge {
+  background: #2980b9;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 130px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  border-top: 4px solid transparent;
+}
+
+.stat-card i { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; }
+.stat-card .stat-label { font-size: .78rem; color: #7f8c8d; margin-top: 4px; }
+
+.stat-card.vermelho { border-top-color: #e74c3c; }
+.stat-card.vermelho i, .stat-card.vermelho .stat-value { color: #e74c3c; }
+
+.stat-card.laranja { border-top-color: #e67e22; }
+.stat-card.laranja i, .stat-card.laranja .stat-value { color: #e67e22; }
+
+.stat-card.amarelo { border-top-color: #f1c40f; }
+.stat-card.amarelo i, .stat-card.amarelo .stat-value { color: #d4ac0d; }
+
+.stat-card.verde { border-top-color: #27ae60; }
+.stat-card.verde i, .stat-card.verde .stat-value { color: #27ae60; }
+
+.stat-card.azul { border-top-color: #2980b9; }
+.stat-card.azul i, .stat-card.azul .stat-value { color: #2980b9; }
+
+.stat-card.espera { border-top-color: #8e44ad; }
+.stat-card.espera i, .stat-card.espera .stat-value { color: #8e44ad; }
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-header-row h3 {
+  font-size: 1rem;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-cell { font-size: .8rem; color: #95a5a6; }
+
+.estado-em_espera        { background: #eee; color: #555; }
+.estado-no_bloco         { background: #e8f5e9; color: #1b5e20; }
+.estado-em_exames        { background: #fff3e0; color: #e65100; }
+.estado-alta             { background: #e3f2fd; color: #0d47a1; }
+.estado-internado        { background: #fce4ec; color: #880e4f; }

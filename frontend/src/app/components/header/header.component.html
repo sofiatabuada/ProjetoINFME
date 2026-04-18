@@ -1,0 +1,67 @@
+<header class="header">
+  <div class="container">
+    <a [routerLink]="rotaMain" class="logo">
+      <i class="fas fa-ambulance"></i>
+      <span>Triagem Clínica</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li *ngIf="isLoggedIn">
+          <a routerLink="/dashboard" class="nav-button">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+          </a>
+        </li>
+        <li *ngIf="isLoggedIn">
+          <a routerLink="/lista-espera" class="nav-button">
+            <i class="fas fa-list-ol"></i> Lista de Espera
+          </a>
+        </li>
+        <li *ngIf="isLoggedIn && (role === 'admin' || role === 'enfermeiro_triagem')">
+          <a routerLink="/triagem" class="nav-button">
+            <i class="fas fa-stethoscope"></i> Triagem
+          </a>
+        </li>
+        <li *ngIf="isLoggedIn && (role === 'admin' || role === 'medico_bloco' || role === 'enfermeiro_bloco')">
+          <a routerLink="/bloco" class="nav-button">
+            <i class="fas fa-hospital"></i> Bloco
+          </a>
+        </li>
+        <li *ngIf="isLoggedIn && (role === 'admin' || role === 'medico_exames')">
+          <a routerLink="/exames" class="nav-button">
+            <i class="fas fa-flask"></i> Exames
+          </a>
+        </li>
+        <li *ngIf="isLoggedIn && role === 'admin'">
+          <a routerLink="/admin" class="nav-button">
+            <i class="fas fa-cog"></i> Admin
+          </a>
+        </li>
+
+        <li *ngIf="isLoggedIn" class="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span>{{ nomeUtilizador }}</span>
+          <span class="role-tag">{{ roleLabel }}</span>
+        </li>
+
+        <li *ngIf="isLoggedIn">
+          <a (click)="logout()" class="nav-button logout-link">
+            <i class="fas fa-sign-out-alt"></i> Sair
+          </a>
+        </li>
+
+          <li *ngIf="!isLoggedIn && !isLoginPage">
+              <a routerLink="/login" class="nav-button">
+                  <i class="fas fa-sign-in-alt"></i> Login
+              </a>
+          </li>
+
+          <li *ngIf="!isLoggedIn && isLoginPage">
+              <a routerLink="/" class="nav-button">
+                  <i class="fas fa-home"></i> Início
+              </a>
+          </li>
+      </ul>
+    </nav>
+  </div>
+</header>

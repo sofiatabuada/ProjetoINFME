@@ -1,0 +1,120 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(135deg, #2c3e50 0%, #c0392b 100%);
+  padding: 80px 20px 40px;
+}
+
+.login-container {
+  background: #fff;
+  border-radius: 14px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.25);
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.login-logo i {
+  font-size: 3rem;
+  color: #e74c3c;
+}
+
+.login-container h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #95a5a6;
+  font-size: .85rem;
+  margin-bottom: 28px;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 11px;
+  background: #2980b9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .2s;
+  margin-top: 4px;
+}
+
+.btn-login:hover:not(:disabled) { background: #1a6fa0; }
+.btn-login:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Acesso rápido */
+.acesso-rapido {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.acesso-titulo {
+  font-size: .8rem;
+  font-weight: 600;
+  color: #7f8c8d;
+  margin-bottom: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.grupo-botoes {
+  margin-bottom: 12px;
+}
+
+.grupo-label {
+  font-size: .75rem;
+  color: #95a5a6;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.botoes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-rapido {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+  color: #fff;
+}
+
+.btn-rapido:hover { opacity: .88; transform: translateY(-1px); }
+
+.btn-rapido.admin      { background: #8e44ad; }
+.btn-rapido.enfermeiro { background: #27ae60; }
+.btn-rapido.exames     { background: #e67e22; }
+.btn-rapido.vermelho   { background: #e74c3c; }
+.btn-rapido.laranja    { background: #e67e22; }
+.btn-rapido.amarelo    { background: #d4ac0d; color: #333; }
+.btn-rapido.verde      { background: #27ae60; }
+.btn-rapido.azul       { background: #2980b9; }
