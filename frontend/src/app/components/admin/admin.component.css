@@ -1,2 +1,73 @@
-.header { margin-bottom: 24px; }
-.header h1 { font-size: 1.6rem; color: #2c3e50; }
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 24px 0 12px;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+
+.stat-icon { font-size: 1.8rem; opacity: .85; }
+.stat-num  { display: block; font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-label{ display: block; font-size: .8rem; color: #7f8c8d; margin-top: 2px; }
+
+.stat-triagem   { border-left: 4px solid #3498db; }
+.stat-triagem .stat-icon { color: #3498db; }
+.stat-bloco-med { border-left: 4px solid #27ae60; }
+.stat-bloco-med .stat-icon { color: #27ae60; }
+.stat-bloco-enf { border-left: 4px solid #8e44ad; }
+.stat-bloco-enf .stat-icon { color: #8e44ad; }
+.stat-exames    { border-left: 4px solid #e67e22; }
+.stat-exames .stat-icon { color: #e67e22; }
+
+/* Blocos table */
+.sem-atribuicao { color: #bdc3c7; font-style: italic; }
+
+/* Action cards */
+.link-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 32px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: transform .15s, box-shadow .15s;
+}
+.action-card i { font-size: 1.8rem; color: #3498db; }
+.action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.action-card-espera i { color: #27ae60; }
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}

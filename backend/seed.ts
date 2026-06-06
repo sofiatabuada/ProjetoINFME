@@ -26,21 +26,19 @@ async function seed() {
     Utilizador.create({ nome: 'Administrador',  email: 'admin@triagem.pt',    password: await h('Admin1234!'),  role: 'admin' }),
     Utilizador.create({ nome: 'Enf. Triagem',   email: 'triagem@triagem.pt',  password: await h('Nurse1234!'),  role: 'enfermeiro_triagem' }),
     Utilizador.create({ nome: 'Dr. Silva',       email: 'doc1@triagem.pt',     password: await h('Doc1234!'),    role: 'medico_bloco',       blocoId: blocos[0]._id.toString() }),
-    Utilizador.create({ nome: 'Enf. Ana',        email: 'enf1@triagem.pt',     password: await h('Enf1234!'),    role: 'enfermeiro_bloco',   blocoId: blocos[0]._id.toString() }),
     Utilizador.create({ nome: 'Dra. Costa',      email: 'doc2@triagem.pt',     password: await h('Doc1234!'),    role: 'medico_bloco',       blocoId: blocos[1]._id.toString() }),
-    Utilizador.create({ nome: 'Enf. João',       email: 'enf2@triagem.pt',     password: await h('Enf1234!'),    role: 'enfermeiro_bloco',   blocoId: blocos[1]._id.toString() }),
     Utilizador.create({ nome: 'Dr. Ferreira',    email: 'doc3@triagem.pt',     password: await h('Doc1234!'),    role: 'medico_bloco',       blocoId: blocos[2]._id.toString() }),
     Utilizador.create({ nome: 'Dra. Mendes',     email: 'doc4@triagem.pt',     password: await h('Doc1234!'),    role: 'medico_bloco',       blocoId: blocos[3]._id.toString() }),
     Utilizador.create({ nome: 'Dr. Rodrigues',   email: 'doc5@triagem.pt',     password: await h('Doc1234!'),    role: 'medico_bloco',       blocoId: blocos[4]._id.toString() }),
     Utilizador.create({ nome: 'Dr. Exames',      email: 'exames@triagem.pt',   password: await h('Exam1234!'),   role: 'medico_exames' }),
   ]);
 
-  await Bloco.findByIdAndUpdate(blocos[0]._id, { medicoId: u[2]._id.toString(), enfermeiroId: u[3]._id.toString() });
-  await Bloco.findByIdAndUpdate(blocos[1]._id, { medicoId: u[4]._id.toString(), enfermeiroId: u[5]._id.toString() });
-  await Bloco.findByIdAndUpdate(blocos[2]._id, { medicoId: u[6]._id.toString() });
-  await Bloco.findByIdAndUpdate(blocos[3]._id, { medicoId: u[7]._id.toString() });
-  await Bloco.findByIdAndUpdate(blocos[4]._id, { medicoId: u[8]._id.toString() });
-  console.log('✅ 10 utilizadores criados e associados');
+  await Bloco.findByIdAndUpdate(blocos[0]._id, { medicoId: u[2]._id.toString() });
+  await Bloco.findByIdAndUpdate(blocos[1]._id, { medicoId: u[3]._id.toString() });
+  await Bloco.findByIdAndUpdate(blocos[2]._id, { medicoId: u[4]._id.toString() });
+  await Bloco.findByIdAndUpdate(blocos[3]._id, { medicoId: u[5]._id.toString() });
+  await Bloco.findByIdAndUpdate(blocos[4]._id, { medicoId: u[6]._id.toString() });
+  console.log('✅ 8 utilizadores criados e associados');
 
   // ── Sintomas ────────────────────────────────────────────────
   await Sintoma.deleteMany({});

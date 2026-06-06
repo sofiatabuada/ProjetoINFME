@@ -19,112 +19,255 @@
     </div>
   </div>
 
-  <!-- Formulário -->
+  <!-- Formulário por tabs -->
   <div *ngIf="!resultado">
+
     <div *ngIf="erroForm" class="alert alert-error">
       <i class="fas fa-exclamation-circle"></i> {{ erroForm }}
     </div>
 
-    <!-- Passo 1: Doente -->
-    <div class="card">
-      <h3><span class="passo">1</span> Identificação do Doente</h3>
-      <div class="modo-tabs">
-        <button [class.active]="modoDoente==='existente'" (click)="modoDoente='existente'">Doente existente</button>
-        <button [class.active]="modoDoente==='novo'"      (click)="modoDoente='novo'">Novo doente</button>
-      </div>
-
-      <div *ngIf="modoDoente==='existente'" class="form-group" style="margin-top:14px">
-        <label>Selecionar doente</label>
-        <select class="form-control" [(ngModel)]="doenteId">
-          <option value="">Escolher...</option>
-          <option *ngFor="let d of doentes" [value]="d._id">
-            {{ d.nome }} — {{ d.idade }}a · {{ d.sexo }}{{ d.nProcesso ? ' · ' + d.nProcesso : '' }}
-          </option>
-        </select>
-      </div>
-
-      <div *ngIf="modoDoente==='novo'" style="margin-top:14px">
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nome *</label>
-            <input class="form-control" [(ngModel)]="novoDoente.nome" placeholder="Nome completo"/>
-          </div>
-            <div class="form-group">
-                <label>Nº Processo <small style="color:#95a5a6">(gerado automaticamente)</small></label>
-                <input class="form-control" [(ngModel)]="novoDoente.nProcesso"
-                       placeholder="Deixa vazio para gerar automaticamente" style="background:#f8f9fa"/>
-            </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Idade *</label>
-            <input class="form-control" type="number" [(ngModel)]="novoDoente.idade" placeholder="45"/>
-          </div>
-          <div class="form-group">
-            <label>Sexo *</label>
-            <select class="form-control" [(ngModel)]="novoDoente.sexo">
-              <option value="">Selecionar...</option>
-              <option value="M">Masculino</option>
-              <option value="F">Feminino</option>
-              <option value="Outro">Outro</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Passo 2: Sinais vitais -->
-    <div class="card">
-      <h3><span class="passo">2</span> Sinais Vitais</h3>
-      <div class="form-row-3">
-        <div class="form-group">
-          <label>🌡️ Temperatura (°C)</label>
-          <input class="form-control" type="number" step="0.1" [(ngModel)]="sinaisVitais.temperatura" placeholder="37.0"/>
-        </div>
-        <div class="form-group">
-          <label>❤️ Freq. Cardíaca (bpm)</label>
-          <input class="form-control" type="number" [(ngModel)]="sinaisVitais.frequenciaCardiaca" placeholder="80"/>
-        </div>
-        <div class="form-group">
-          <label>🩸 PA Sistólica (mmHg)</label>
-          <input class="form-control" type="number" [(ngModel)]="sinaisVitais.pressaoSistolica" placeholder="120"/>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>🩸 PA Diastólica (mmHg)</label>
-          <input class="form-control" type="number" [(ngModel)]="sinaisVitais.pressaoDiastolica" placeholder="80"/>
-        </div>
-      </div>
-    </div>
-
-    <!-- Passo 3: Sintomas -->
-    <div class="card">
-      <h3><span class="passo">3</span> Sintomas Presentes</h3>
-      <div class="sintomas-grid">
-        <label *ngFor="let s of sintomas" class="sintoma-item" [class.selecionado]="isSelecionado(s._id)">
-          <input type="checkbox" (change)="toggleSintoma(s._id, $event)" [checked]="isSelecionado(s._id)" style="display:none"/>
-          <span class="grav-dot" [ngClass]="classeGravidade(s.gravidade)"></span>
-          <span class="sintoma-nome">{{ s.nome }}</span>
-          <small class="sintoma-cat">{{ s.categoria }}</small>
-        </label>
-      </div>
-    </div>
-
-    <!-- Passo 4: Notas -->
-    <div class="card">
-      <h3><span class="passo">4</span> Observações</h3>
-      <div class="form-group">
-        <textarea class="form-control" [(ngModel)]="notasTriagem" placeholder="Notas adicionais da triagem..." rows="3"></textarea>
-      </div>
-    </div>
-
-    <div class="acoes-form">
-      <button class="btn btn-outline" routerLink="/dashboard">Cancelar</button>
-      <button class="btn btn-primary" (click)="submeter()" [disabled]="submitting">
-        <i class="fas fa-traffic-light"></i>
-        {{ submitting ? 'A processar triagem...' : 'Realizar Triagem' }}
+    <!-- Barra de tabs -->
+    <div class="tabs-bar">
+      <button class="tab-btn" [class.active]="tabAtiva === 1" (click)="tabAtiva = 1; erroForm = ''">
+        <span class="tab-num">1</span>
+        <span class="tab-label">Informações do Doente</span>
+      </button>
+      <div class="tab-sep"></div>
+      <button class="tab-btn" [class.active]="tabAtiva === 2" (click)="irParaTab(2)">
+        <span class="tab-num">2</span>
+        <span class="tab-label">Triagem</span>
+      </button>
+      <div class="tab-sep"></div>
+      <button class="tab-btn" [class.active]="tabAtiva === 3" (click)="irParaTab(3)">
+        <span class="tab-num">3</span>
+        <span class="tab-label">Observações</span>
       </button>
     </div>
+
+    <!-- ── TAB 1: Informações do Doente ────────────────────────────── -->
+    <div class="tab-content" *ngIf="tabAtiva === 1">
+      <div class="card">
+
+        <div class="modo-tabs">
+          <button [class.active]="modoDoente==='existente'" (click)="modoDoente='existente'; doenteId=''">
+            <i class="fas fa-search"></i> Doente existente
+          </button>
+          <button [class.active]="modoDoente==='novo'" (click)="modoDoente='novo'">
+            <i class="fas fa-user-plus"></i> Novo doente
+          </button>
+        </div>
+
+        <!-- Existente -->
+        <div *ngIf="modoDoente==='existente'" class="modo-panel">
+          <div class="form-group pesquisa-utente">
+            <label>Nº Utente</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-id-card"></i>
+              <input class="form-control" [(ngModel)]="nUtenteSearch"
+                     placeholder="9 dígitos" maxlength="9" inputmode="numeric" autocomplete="off"
+                     [class.input-valido]="nUtenteSearchValido"
+                     [class.input-invalido]="nUtenteSearch && !nUtenteSearchValido"/>
+              <span class="contador" [class.ok]="nUtenteSearchValido">{{ nUtenteSearch.length }}/9</span>
+            </div>
+            <span class="campo-erro" *ngIf="nUtenteSearch && !nUtenteSearchValido">
+              Deve ter exactamente 9 dígitos numéricos
+            </span>
+          </div>
+
+          <div *ngIf="nUtenteSearchValido && !doenteEncontrado" class="nao-encontrado">
+            <i class="fas fa-exclamation-triangle"></i> Nenhum doente encontrado com o nº de utente <strong>{{ nUtenteSearch }}</strong>.
+          </div>
+
+          <div *ngIf="doenteEncontrado" class="info-doente-existente">
+            <div class="encontrado-badge"><i class="fas fa-check-circle"></i> Doente encontrado</div>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Nome</span>
+                <span class="info-valor">{{ doenteEncontrado.nome }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Idade</span>
+                <span class="info-valor">{{ doenteEncontrado.idade }} anos</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Sexo</span>
+                <span class="info-valor">{{ doenteEncontrado.sexo === 'M' ? 'Masculino' : doenteEncontrado.sexo === 'F' ? 'Feminino' : 'Outro' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Nº Utente</span>
+                <span class="info-valor">{{ doenteEncontrado.nUtente }}</span>
+              </div>
+              <div class="info-item" *ngIf="doenteEncontrado.nProcesso">
+                <span class="info-label">Nº Processo</span>
+                <span class="info-valor">{{ doenteEncontrado.nProcesso }}</span>
+              </div>
+              <div class="info-item" *ngIf="doenteEncontrado.nif">
+                <span class="info-label">NIF</span>
+                <span class="info-valor">{{ doenteEncontrado.nif }}</span>
+              </div>
+              <div class="info-item" *ngIf="doenteEncontrado.nBI">
+                <span class="info-label">Nº BI / CC</span>
+                <span class="info-valor">{{ doenteEncontrado.nBI }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Novo -->
+        <div *ngIf="modoDoente==='novo'" class="modo-panel">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome *</label>
+              <input class="form-control" [(ngModel)]="novoDoente.nome" placeholder="Nome completo"/>
+            </div>
+            <div class="form-group">
+              <label>Nº Processo <small style="color:#95a5a6">(gerado automaticamente)</small></label>
+              <input class="form-control" [(ngModel)]="novoDoente.nProcesso" placeholder="Deixa vazio para gerar" style="background:#f8f9fa"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Idade *</label>
+              <input class="form-control" type="number" [(ngModel)]="novoDoente.idade" placeholder="45"/>
+            </div>
+            <div class="form-group">
+              <label>Sexo *</label>
+              <select class="form-control" [(ngModel)]="novoDoente.sexo">
+                <option value="">Selecionar...</option>
+                <option value="M">Masculino</option>
+                <option value="F">Feminino</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>NIF</label>
+              <input class="form-control" [(ngModel)]="novoDoente.nif"
+                     placeholder="9 dígitos" maxlength="9" inputmode="numeric"
+                     [class.input-valido]="novoDoente.nif && nifNovoValido"
+                     [class.input-invalido]="novoDoente.nif && !nifNovoValido"/>
+              <span class="campo-erro" *ngIf="novoDoente.nif && !nifNovoValido">Deve ter exactamente 9 dígitos</span>
+            </div>
+            <div class="form-group">
+              <label>Nº Utente</label>
+              <input class="form-control" [(ngModel)]="novoDoente.nUtente"
+                     placeholder="9 dígitos" maxlength="9" inputmode="numeric"
+                     [class.input-valido]="novoDoente.nUtente && nUtenteNovoValido"
+                     [class.input-invalido]="novoDoente.nUtente && !nUtenteNovoValido"/>
+              <span class="campo-erro" *ngIf="novoDoente.nUtente && !nUtenteNovoValido">Deve ter exactamente 9 dígitos</span>
+            </div>
+            <div class="form-group">
+              <label>Nº BI / CC</label>
+              <input class="form-control" [(ngModel)]="novoDoente.nBI"
+                     placeholder="9 dígitos" maxlength="9" inputmode="numeric"
+                     [class.input-valido]="novoDoente.nBI && nBINovoValido"
+                     [class.input-invalido]="novoDoente.nBI && !nBINovoValido"/>
+              <span class="campo-erro" *ngIf="novoDoente.nBI && !nBINovoValido">Deve ter exactamente 9 dígitos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="btn btn-outline" routerLink="/dashboard">Cancelar</button>
+        <button class="btn btn-primary" (click)="irParaTab(2)">
+          Seguinte <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── TAB 2: Triagem ──────────────────────────────────────────── -->
+    <div class="tab-content" *ngIf="tabAtiva === 2">
+
+      <div class="card">
+        <h3><i class="fas fa-heartbeat"></i> Sinais Vitais</h3>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label>Temperatura (°C)</label>
+            <input class="form-control" type="number" step="0.1" [(ngModel)]="sinaisVitais.temperatura" placeholder="37.0"/>
+          </div>
+          <div class="form-group">
+            <label>Freq. Cardíaca (bpm)</label>
+            <input class="form-control" type="number" [(ngModel)]="sinaisVitais.frequenciaCardiaca" placeholder="80"/>
+          </div>
+          <div class="form-group">
+            <label>SpO₂ — Saturação O₂ (%)</label>
+            <input class="form-control" type="number" [(ngModel)]="sinaisVitais.saturacaoOxigenio"
+                   placeholder="98" min="0" max="100"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>PA Sistólica (mmHg)</label>
+            <input class="form-control" type="number" [(ngModel)]="sinaisVitais.pressaoSistolica" placeholder="120"/>
+          </div>
+          <div class="form-group">
+            <label>PA Diastólica (mmHg)</label>
+            <input class="form-control" type="number" [(ngModel)]="sinaisVitais.pressaoDiastolica" placeholder="80"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-list-ul"></i> Sintomas Presentes
+          <span class="total-selecionados" *ngIf="sintomasSelecionados.length > 0">
+            {{ sintomasSelecionados.length }} selecionado(s)
+          </span>
+        </h3>
+
+        <div class="categoria-bloco" *ngFor="let cat of categorias">
+          <div class="categoria-header">
+            <span class="categoria-titulo">
+              <i [class]="categoriaIcone[cat] || 'fas fa-tag'"></i>
+              {{ cat }}
+            </span>
+            <span class="categoria-badge" *ngIf="selecionadosPorCategoria(cat) > 0">
+              {{ selecionadosPorCategoria(cat) }}
+            </span>
+          </div>
+          <div class="sintomas-grid">
+            <label *ngFor="let s of sintomasPorCategoria(cat)" class="sintoma-item" [class.selecionado]="isSelecionado(s._id)">
+              <input type="checkbox" (change)="toggleSintoma(s._id, $event)" [checked]="isSelecionado(s._id)" style="display:none"/>
+              <span class="grav-dot" [ngClass]="classeGravidade(s.gravidade)"></span>
+              <span class="sintoma-nome">{{ s.nome }}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="btn btn-outline" (click)="tabAtiva = 1">
+          <i class="fas fa-arrow-left"></i> Anterior
+        </button>
+        <button class="btn btn-primary" (click)="tabAtiva = 3">
+          Seguinte <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── TAB 3: Observações ─────────────────────────────────────── -->
+    <div class="tab-content" *ngIf="tabAtiva === 3">
+      <div class="card">
+        <h3><i class="fas fa-clipboard"></i> Observações</h3>
+        <div class="form-group">
+          <label>Notas adicionais da triagem</label>
+          <textarea class="form-control" [(ngModel)]="notasTriagem"
+                    placeholder="Regista aqui observações relevantes sobre o estado do doente..."
+                    rows="6"></textarea>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="btn btn-outline" (click)="tabAtiva = 2">
+          <i class="fas fa-arrow-left"></i> Anterior
+        </button>
+        <button class="btn btn-primary" (click)="submeter()" [disabled]="submitting">
+          <i class="fas fa-traffic-light"></i>
+          {{ submitting ? 'A processar triagem...' : 'Realizar Triagem' }}
+        </button>
+      </div>
+    </div>
+
   </div>
 </div>

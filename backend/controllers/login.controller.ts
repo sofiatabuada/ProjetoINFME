@@ -28,7 +28,7 @@ export const loginUtilizador = async (req: Request, res: Response): Promise<void
     }
 
     const token = jwt.sign(
-      { id: utilizador._id, role: utilizador.role, blocoId: utilizador.blocoId },
+      { id: utilizador._id, nome: utilizador.nome, role: utilizador.role, blocoId: utilizador.blocoId },
       SECRET,
       { expiresIn: '12h' }
     );

@@ -8,6 +8,7 @@ export interface ISinaisVitais {
   frequenciaCardiaca?: number;
   pressaoSistolica?: number;
   pressaoDiastolica?: number;
+  saturacaoOxigenio?: number;
 }
 
 export interface IAvaliacao extends Document {
@@ -31,6 +32,7 @@ const SinaisVitaisSchema = new Schema<ISinaisVitais>(
     frequenciaCardiaca: { type: Number, default: null },
     pressaoSistolica:   { type: Number, default: null },
     pressaoDiastolica:  { type: Number, default: null },
+    saturacaoOxigenio:  { type: Number, default: null, min: 0, max: 100 },
   },
   { _id: false }
 );

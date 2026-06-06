@@ -1,16 +1,16 @@
 import {
   withHttpTransferCache
-} from "./chunk-NE4UHEKO.js";
+} from "./chunk-CDCPU35I.js";
 import {
   EVENT_MANAGER_PLUGINS,
   EventManagerPlugin
-} from "./chunk-UAFJEH66.js";
+} from "./chunk-G4R5Y4IT.js";
 import {
   getDOM
-} from "./chunk-IOUZXZI2.js";
+} from "./chunk-PDIT7BMG.js";
 import {
   DOCUMENT
-} from "./chunk-S6EMNNK4.js";
+} from "./chunk-DFMJI63W.js";
 import {
   ApplicationRef,
   Console,
@@ -50,7 +50,7 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-W5CLX3NN.js";
+} from "./chunk-FOLW2XHX.js";
 
 // node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
 var Meta = class _Meta {
@@ -820,4 +820,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-C5DJM4L6.js.map
+//# sourceMappingURL=chunk-NHO4BR2E.js.map

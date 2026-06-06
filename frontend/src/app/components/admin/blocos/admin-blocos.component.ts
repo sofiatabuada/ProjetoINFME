@@ -17,7 +17,7 @@ export class AdminBlocosComponent implements OnInit {
   utilizadores: Utilizador[] = [];
   loading = true;
   // edições locais por bloco
-  edicoes: Record<string, { medicoId: string; enfermeiroId: string }> = {};
+  edicoes: Record<string, { medicoId: string }> = {};
   guardado: Record<string, boolean> = {};
 
   constructor(private apiService: ApiService) {}
@@ -33,10 +33,7 @@ export class AdminBlocosComponent implements OnInit {
       next: b => {
         this.blocos = b;
         b.forEach(bl => {
-          this.edicoes[bl._id] = {
-            medicoId:     bl.medicoId    ?? '',
-            enfermeiroId: bl.enfermeiroId ?? '',
-          };
+          this.edicoes[bl._id] = { medicoId: bl.medicoId ?? '' };
         });
         this.loading = false;
       },
@@ -48,15 +45,10 @@ export class AdminBlocosComponent implements OnInit {
     return this.utilizadores.filter(u => u.role === 'medico_bloco');
   }
 
-  get enfermeiros(): Utilizador[] {
-    return this.utilizadores.filter(u => u.role === 'enfermeiro_bloco');
-  }
-
   guardar(b: Bloco): void {
     const ed = this.edicoes[b._id];
     this.apiService.putBloco(b._id, {
-      medicoId:     ed.medicoId     || null,
-      enfermeiroId: ed.enfermeiroId || null,
+      medicoId: ed.medicoId || null,
     }).subscribe(() => {
       this.guardado[b._id] = true;
       setTimeout(() => this.guardado[b._id] = false, 2000);

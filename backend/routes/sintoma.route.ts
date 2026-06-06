@@ -4,7 +4,7 @@ import { verifyToken } from '../auth/verifyToken';
 import { checkRole } from '../middleware/checkRole';
 
 const router = Router();
-const todos = ['admin', 'enfermeiro_triagem', 'medico_bloco', 'enfermeiro_bloco', 'medico_exames'];
+const todos = ['admin', 'enfermeiro_triagem', 'medico_bloco', 'medico_exames'];
 
 router.get('/',    verifyToken, checkRole(todos), getSintomas);
 router.get('/:id', verifyToken, checkRole(todos), getSintoma);

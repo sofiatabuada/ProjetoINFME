@@ -17,12 +17,12 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
 
-  { path: 'dashboard',    component: DashboardComponent,   canActivate: [AuthGuard], data: { roles: ['admin','enfermeiro_triagem','medico_bloco','enfermeiro_bloco','medico_exames'] } },
-  { path: 'lista-espera', component: ListaEsperaComponent, canActivate: [AuthGuard], data: { roles: ['admin','enfermeiro_triagem','medico_bloco','enfermeiro_bloco','medico_exames'] } },
+  { path: 'dashboard',    component: DashboardComponent,   canActivate: [AuthGuard], data: { roles: ['enfermeiro_triagem','medico_bloco','medico_exames'] } },
+  { path: 'lista-espera', component: ListaEsperaComponent, canActivate: [AuthGuard], data: { roles: ['admin','enfermeiro_triagem','medico_bloco','medico_exames'] } },
 
-  { path: 'triagem',      component: TriagemComponent,     canActivate: [AuthGuard], data: { roles: ['admin','enfermeiro_triagem'] } },
-  { path: 'bloco',        component: BlocoComponent,       canActivate: [AuthGuard], data: { roles: ['admin','medico_bloco','enfermeiro_bloco'] } },
-  { path: 'exames',       component: ExamesComponent,      canActivate: [AuthGuard], data: { roles: ['admin','medico_exames'] } },
+  { path: 'triagem',      component: TriagemComponent,     canActivate: [AuthGuard], data: { roles: ['enfermeiro_triagem'] } },
+  { path: 'bloco',        component: BlocoComponent,       canActivate: [AuthGuard], data: { roles: ['medico_bloco'] } },
+  { path: 'exames',       component: ExamesComponent,      canActivate: [AuthGuard], data: { roles: ['medico_exames'] } },
 
   { path: 'admin',              component: AdminComponent,             canActivate: [AuthGuard], data: { roles: ['admin'] } },
   { path: 'admin/utilizadores', component: AdminUtilizadoresComponent, canActivate: [AuthGuard], data: { roles: ['admin'] } },

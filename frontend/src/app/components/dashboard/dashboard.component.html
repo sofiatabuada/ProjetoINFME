@@ -1,7 +1,13 @@
 <div class="page-container">
   <div class="header">
     <h1>Bem-vindo, {{ nomeUtilizador }}</h1>
-    <span class="role-badge">{{ roleLabel }}</span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="atualiza-info"><i class="fas fa-sync-alt"></i> Atualiza a cada 15s</span>
+      <button class="btn btn-outline btn-sm" (click)="carregar()">
+        <i class="fas fa-sync"></i> Atualizar
+      </button>
+      <span class="role-badge">{{ roleLabel }}</span>
+    </div>
   </div>
 
   <!-- Estatísticas rápidas -->
@@ -41,9 +47,9 @@
   <!-- Acesso rápido -->
   <div class="link-container">
     <app-button-card icon="fas fa-list-ol"    label="Lista de Espera" route="/lista-espera"></app-button-card>
-    <app-button-card icon="fas fa-stethoscope" label="Nova Triagem"   route="/triagem"      *ngIf="role === 'admin' || role === 'enfermeiro_triagem'"></app-button-card>
-    <app-button-card icon="fas fa-hospital"   label="Meu Bloco"       route="/bloco"        *ngIf="role === 'admin' || role === 'medico_bloco' || role === 'enfermeiro_bloco'"></app-button-card>
-    <app-button-card icon="fas fa-flask"      label="Exames"          route="/exames"       *ngIf="role === 'admin' || role === 'medico_exames'"></app-button-card>
+    <app-button-card icon="fas fa-stethoscope" label="Nova Triagem"   route="/triagem"      *ngIf="role === 'enfermeiro_triagem'"></app-button-card>
+    <app-button-card icon="fas fa-hospital"   label="Meu Bloco"       route="/bloco"        *ngIf="role === 'medico_bloco'"></app-button-card>
+    <app-button-card icon="fas fa-flask"      label="Exames"          route="/exames"       *ngIf="role === 'medico_exames'"></app-button-card>
     <app-button-card icon="fas fa-cog"        label="Administração"   route="/admin"        *ngIf="role === 'admin'"></app-button-card>
   </div>
 

@@ -5,6 +5,9 @@ export interface IDoente extends Document {
   idade: number;
   sexo: 'M' | 'F' | 'Outro';
   nProcesso?: string;
+  nif?: string;
+  nUtente?: string;
+  nBI?: string;
   criadoPor: string;
   createdAt?: Date;
   updatedAt?: Date;
@@ -28,10 +31,10 @@ const DoenteSchema: Schema = new Schema(
       required: [true, 'O sexo é obrigatório'],
       enum: ['M', 'F', 'Outro'],
     },
-    nProcesso: {
-      type: String,
-      default: null,
-    },
+    nProcesso: { type: String, default: null },
+    nif:     { type: String, default: null, match: [/^\d{9}$/, 'O NIF deve ter exactamente 9 dígitos'] },
+    nUtente: { type: String, default: null, match: [/^\d{9}$/, 'O nº de utente deve ter exactamente 9 dígitos'] },
+    nBI:     { type: String, default: null, match: [/^\d{9}$/, 'O nº de BI deve ter exactamente 9 dígitos'] },
     criadoPor: {
       type: String,
       required: true,

@@ -7,7 +7,7 @@
 
     <nav>
       <ul class="nav-links">
-        <li *ngIf="isLoggedIn">
+        <li *ngIf="isLoggedIn && role !== 'admin'">
           <a routerLink="/dashboard" class="nav-button">
             <i class="fas fa-tachometer-alt"></i> Dashboard
           </a>
@@ -17,17 +17,17 @@
             <i class="fas fa-list-ol"></i> Lista de Espera
           </a>
         </li>
-        <li *ngIf="isLoggedIn && (role === 'admin' || role === 'enfermeiro_triagem')">
+        <li *ngIf="isLoggedIn && role === 'enfermeiro_triagem'">
           <a routerLink="/triagem" class="nav-button">
             <i class="fas fa-stethoscope"></i> Triagem
           </a>
         </li>
-        <li *ngIf="isLoggedIn && (role === 'admin' || role === 'medico_bloco' || role === 'enfermeiro_bloco')">
+        <li *ngIf="isLoggedIn && role === 'medico_bloco'">
           <a routerLink="/bloco" class="nav-button">
             <i class="fas fa-hospital"></i> Bloco
           </a>
         </li>
-        <li *ngIf="isLoggedIn && (role === 'admin' || role === 'medico_exames')">
+        <li *ngIf="isLoggedIn && role === 'medico_exames'">
           <a routerLink="/exames" class="nav-button">
             <i class="fas fa-flask"></i> Exames
           </a>

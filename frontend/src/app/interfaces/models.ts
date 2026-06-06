@@ -1,4 +1,4 @@
-export type RoleUtilizador = 'admin' | 'enfermeiro_triagem' | 'medico_bloco' | 'enfermeiro_bloco' | 'medico_exames';
+export type RoleUtilizador = 'admin' | 'enfermeiro_triagem' | 'medico_bloco' | 'medico_exames';
 export type CorTriagem     = 'vermelho' | 'laranja' | 'amarelo' | 'verde' | 'azul';
 export type EstadoAvaliacao = 'em_espera' | 'no_bloco' | 'em_exames' | 'alta' | 'internado';
 export type TipoDestino    = 'alta' | 'internamento' | 'transferencia' | 'aguarda_exames';
@@ -17,6 +17,9 @@ export interface Doente {
   idade: number;
   sexo: 'M' | 'F' | 'Outro';
   nProcesso?: string;
+  nif?: string;
+  nUtente?: string;
+  nBI?: string;
   createdAt: string;
 }
 
@@ -43,6 +46,7 @@ export interface SinaisVitais {
   frequenciaCardiaca?: number;
   pressaoSistolica?: number;
   pressaoDiastolica?: number;
+  saturacaoOxigenio?: number;
 }
 
 export interface Avaliacao {
@@ -103,5 +107,5 @@ export const ESTADO_LABEL: Record<EstadoAvaliacao, string> = {
 
 export const ROLE_LABEL: Record<RoleUtilizador, string> = {
   admin: 'Administrador', enfermeiro_triagem: 'Enf. Triagem',
-  medico_bloco: 'Méd. Bloco', enfermeiro_bloco: 'Enf. Bloco', medico_exames: 'Méd. Exames'
+  medico_bloco: 'Méd. Bloco', medico_exames: 'Méd. Exames'
 };

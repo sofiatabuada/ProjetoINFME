@@ -64,7 +64,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
       admin: '/admin',
       enfermeiro_triagem: '/triagem',
       medico_bloco: '/bloco',
-      enfermeiro_bloco: '/bloco',
       medico_exames: '/exames',
     };
     this.rotaMain = map[role] ?? '/dashboard';

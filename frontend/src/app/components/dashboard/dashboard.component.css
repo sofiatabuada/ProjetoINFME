@@ -1,3 +1,11 @@
+.atualiza-info {
+  font-size: .78rem;
+  color: #95a5a6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .header {
   display: flex;
   align-items: center;

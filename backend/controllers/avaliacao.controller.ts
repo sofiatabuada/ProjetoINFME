@@ -45,10 +45,26 @@ export const getListaEspera = async (req: Request, res: Response): Promise<void>
 export const getAvaliacoesPorBloco = async (req: Request, res: Response): Promise<void> => {
   try {
     const { blocoId } = req.params;
-    const avaliacoes  = await Avaliacao.find({
-      blocoId,
-      estado: { $in: ['em_espera', 'no_bloco', 'em_exames'] },
+    const bloco = await Bloco.findById(blocoId);
+
+    if (!bloco) {
+      res.status(404).json({ message: 'Bloco não encontrado' });
+      return;
+    }
+
+    const estadosAtivos = ['em_espera', 'no_bloco', 'em_exames'];
+
+    // Corrige avaliações cuja cor bate certa mas blocoId está errado/null
+    await Avaliacao.updateMany(
+      { corTriagem: bloco.cor, blocoId: { $ne: bloco._id.toString() }, estado: { $in: estadosAtivos } },
+      { $set: { blocoId: bloco._id.toString() } }
+    );
+
+    const avaliacoes = await Avaliacao.find({
+      blocoId: bloco._id.toString(),
+      estado:  { $in: estadosAtivos },
     }).sort({ prioridade: 1, createdAt: 1 });
+
     const resultado = await Promise.all(avaliacoes.map(enriquecerAvaliacao));
     res.status(200).json(resultado);
   } catch (error) {
@@ -77,6 +93,7 @@ export const postAvaliacao = async (req: Request, res: Response): Promise<void> 
     const { cor, explicacao, prioridade } = avaliarTriagem(sintomas as any, sinaisVitais ?? {});
 
     const bloco = await Bloco.findOne({ cor });
+    if (!bloco) console.warn(`[triagem] Bloco com cor "${cor}" não encontrado na BD — blocoId ficará null`);
 
     const avaliacao = await Avaliacao.create({
       doenteId,

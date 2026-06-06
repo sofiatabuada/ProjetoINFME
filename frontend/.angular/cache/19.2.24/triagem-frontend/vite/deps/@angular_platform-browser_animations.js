@@ -1,11 +1,11 @@
 import {
   BrowserModule,
   DomRendererFactory2
-} from "./chunk-UAFJEH66.js";
-import "./chunk-IOUZXZI2.js";
+} from "./chunk-G4R5Y4IT.js";
+import "./chunk-PDIT7BMG.js";
 import {
   DOCUMENT
-} from "./chunk-S6EMNNK4.js";
+} from "./chunk-DFMJI63W.js";
 import {
   ANIMATION_MODULE_TYPE,
   Inject,
@@ -20,11 +20,11 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-W5CLX3NN.js";
+} from "./chunk-FOLW2XHX.js";
 import {
   __objRest,
   __spreadValues
-} from "./chunk-P4QM523C.js";
+} from "./chunk-4QY3CLME.js";
 
 // node_modules/@angular/animations/fesm2022/private_export-faY_wCkZ.mjs
 var AnimationMetadataType;

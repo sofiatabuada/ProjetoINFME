@@ -1,6 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
-export type RoleUtilizador = 'admin' | 'enfermeiro_triagem' | 'medico_bloco' | 'enfermeiro_bloco' | 'medico_exames';
+export type RoleUtilizador = 'admin' | 'enfermeiro_triagem' | 'medico_bloco' | 'medico_exames';
 
 export interface IUtilizador extends Document {
   nome: string;
@@ -31,7 +31,7 @@ const UtilizadorSchema: Schema = new Schema(
     role: {
       type: String,
       required: [true, 'O role é obrigatório'],
-      enum: ['admin', 'enfermeiro_triagem', 'medico_bloco', 'enfermeiro_bloco', 'medico_exames'],
+      enum: ['admin', 'enfermeiro_triagem', 'medico_bloco', 'medico_exames'],
     },
     blocoId: {
       type: String,

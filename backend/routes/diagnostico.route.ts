@@ -5,8 +5,8 @@ import { checkRole } from '../middleware/checkRole';
 
 const router = Router();
 
-router.get('/avaliacao/:avaliacaoId', verifyToken, checkRole(['admin', 'medico_bloco', 'enfermeiro_bloco']), getDiagnosticoPorAvaliacao);
-router.post('/',    verifyToken, checkRole(['admin', 'medico_bloco']), postDiagnostico);
-router.put('/:id',  verifyToken, checkRole(['admin', 'medico_bloco']), putDiagnostico);
+router.get('/avaliacao/:avaliacaoId', verifyToken, checkRole(['medico_bloco']), getDiagnosticoPorAvaliacao);
+router.post('/',    verifyToken, checkRole(['medico_bloco']), postDiagnostico);
+router.put('/:id',  verifyToken, checkRole(['medico_bloco']), putDiagnostico);
 
 export default router;

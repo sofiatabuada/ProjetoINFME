@@ -1,11 +1,87 @@
 <div class="page-container">
-  <div class="header">
-    <h1>Bem-vindo, Administrador</h1>
+
+  <div class="page-header">
+    <h1><i class="fas fa-shield-alt"></i> Painel de Administração</h1>
   </div>
-  <div class="link-container">
-    <app-button-card icon="fas fa-users" label="Utilizadores"  route="/admin/utilizadores"></app-button-card>
-    <app-button-card icon="fas fa-hospital" label="Blocos"     route="/admin/blocos"></app-button-card>
-    <app-button-card icon="fas fa-stethoscope" label="Sintomas" route="/admin/sintomas"></app-button-card>
-    <app-button-card icon="fas fa-list-ol" label="Lista Espera" route="/lista-espera"></app-button-card>
+
+  <div class="loading" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i> A carregar...
   </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- Estatísticas de pessoal -->
+    <h2 class="section-title">Pessoal Clínico</h2>
+    <div class="stats-grid">
+      <div class="stat-card stat-triagem">
+        <div class="stat-icon"><i class="fas fa-user-nurse"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">{{ countRole('enfermeiro_triagem') }}</span>
+          <span class="stat-label">Enf. Triagem</span>
+        </div>
+      </div>
+      <div class="stat-card stat-bloco-med">
+        <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">{{ countRole('medico_bloco') }}</span>
+          <span class="stat-label">Méd. de Bloco</span>
+        </div>
+      </div>
+      <div class="stat-card stat-exames">
+        <div class="stat-icon"><i class="fas fa-microscope"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">{{ countRole('medico_exames') }}</span>
+          <span class="stat-label">Méd. de Exames</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado dos blocos -->
+    <h2 class="section-title">Estado dos Blocos</h2>
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Bloco</th>
+              <th>Nível</th>
+              <th>Médico Atribuído</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of blocos">
+              <td><strong>Bloco {{ b.numero }}</strong></td>
+              <td><span class="badge triage-{{ b.cor }}">{{ b.cor | titlecase }}</span></td>
+              <td>
+                <span *ngIf="b.medico; else semMedico">{{ b.medico.nome }}</span>
+                <ng-template #semMedico><span class="sem-atribuicao">Sem médico</span></ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Acesso rápido -->
+    <h2 class="section-title">Gestão</h2>
+    <div class="link-container">
+      <a routerLink="/admin/utilizadores" class="action-card">
+        <i class="fas fa-users"></i>
+        <span>Utilizadores</span>
+      </a>
+      <a routerLink="/admin/blocos" class="action-card">
+        <i class="fas fa-hospital"></i>
+        <span>Blocos</span>
+      </a>
+      <a routerLink="/admin/sintomas" class="action-card">
+        <i class="fas fa-stethoscope"></i>
+        <span>Sintomas</span>
+      </a>
+      <a routerLink="/lista-espera" class="action-card action-card-espera">
+        <i class="fas fa-list-ol"></i>
+        <span>Lista de Espera</span>
+      </a>
+    </div>
+
+  </ng-container>
 </div>

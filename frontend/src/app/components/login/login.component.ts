@@ -34,7 +34,6 @@ export class LoginComponent {
           admin:             '/admin',
           enfermeiro_triagem: '/triagem',
           medico_bloco:      '/bloco',
-          enfermeiro_bloco:  '/bloco',
           medico_exames:     '/exames',
         };
         this.router.navigate([rotaMap[response.role] ?? '/dashboard']);

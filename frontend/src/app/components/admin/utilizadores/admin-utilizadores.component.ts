@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { ApiService } from '../../../services/api.service';
 import { Utilizador, Bloco, ROLE_LABEL, RoleUtilizador } from '../../../interfaces/models';
 
 @Component({
   selector: 'app-admin-utilizadores',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './admin-utilizadores.component.html',
   styleUrl: './admin-utilizadores.component.css'
 })
@@ -23,10 +24,8 @@ export class AdminUtilizadoresComponent implements OnInit {
   form: any = { nome: '', email: '', password: '', role: '', blocoId: '' };
   roleLabel = ROLE_LABEL;
   roles: { value: RoleUtilizador; label: string }[] = [
-    { value: 'admin',              label: 'Administrador' },
     { value: 'enfermeiro_triagem', label: 'Enfermeiro Triagem' },
     { value: 'medico_bloco',       label: 'Médico de Bloco' },
-    { value: 'enfermeiro_bloco',   label: 'Enfermeiro de Bloco' },
     { value: 'medico_exames',      label: 'Médico de Exames' },
   ];
 
@@ -82,6 +81,6 @@ export class AdminUtilizadoresComponent implements OnInit {
   }
 
   precisaBloco(): boolean {
-    return this.form.role === 'medico_bloco' || this.form.role === 'enfermeiro_bloco';
+    return this.form.role === 'medico_bloco';
   }
 }
